@@ -525,6 +525,7 @@
 	
 	
 	
+    { name:'UserSearch (freemium)', url:'https://usersearch.com/', desc:'Username, email and phone research with public and premium data in one platform. Some username searches need no account; full access requires an account, and premium data is paid.', skipSearch: true, wrapDescription: true},
     { name:'WhatsMyName', url:'https://whatsmyname.app/', desc:'Search usernames', skipSearch: true}
 	
 	
@@ -607,6 +608,7 @@
         const link = document.createElement('a'); link.textContent = tool.name;
         link.href = tool.url; link.target = '_blank';
         const tip = document.createElement('div'); tip.className = 'tooltip'; tip.textContent = tool.desc;
+        if (tool.wrapDescription) { tip.style.whiteSpace = 'normal'; tip.style.width = 'min(20rem, 100%)'; tip.style.boxSizing = 'border-box'; }
         card.append(link, tip);
         grid.append(card);
       });
